@@ -233,6 +233,28 @@ impl Subcommand {
       stack.extend(module.modules.values());
     }
 
+    let groups = config.groups.as_slice();
+
+    if !groups.is_empty() {
+      let public_groups = justfile.public_groups(config);
+      for group in groups {
+        if !public_groups.contains(group) {
+          return Err(Error::UnknownGroup {
+            group: group.clone(),
+          });
+        }
+      }
+    }
+
+    let recipes = if groups.is_empty() {
+      recipes
+    } else {
+      recipes
+        .into_iter()
+        .filter(|recipe| recipe.groups().iter().any(|g| groups.contains(g)))
+        .collect()
+    };
+
     if recipes.is_empty() {
       return Err(Error::NoChoosableRecipes);
     }

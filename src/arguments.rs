@@ -160,7 +160,7 @@ pub struct Arguments {
   #[arg(
     add = ArgValueCompleter::new(Completer::complete_group),
     env = "JUST_GROUP",
-    help = "Only list recipes in <GROUP>",
+    help = "Only list or choose from recipes in <GROUP>",
     long = "group",
     requires = "list"
   )]
